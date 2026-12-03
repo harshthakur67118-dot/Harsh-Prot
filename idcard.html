@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ID Card Maker</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { background: #eef2f7; padding: 30px; }
+h1 { text-align: center; margin-bottom: 25px; color: #172554; }
+.container { display: flex; justify-content: center; align-items: flex-start; gap: 50px; flex-wrap: wrap; }
+.form { background: white; padding: 25px; width: 330px; max-width: 100%; border-radius: 12px; box-shadow: 0 5px 20px #0002; }
+.form h2 { margin-bottom: 20px; color: #1e3a8a; }
+input { width: 100%; padding: 11px; margin-bottom: 14px; border: 1px solid #ccc; border-radius: 6px; }
+button { width: 100%; padding: 12px; background: #1d4ed8; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+button:hover { background: #1e40af; }
+
+/* ID CARD */
+#idCard { width: 320px; max-width: 100%; min-height: 470px; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 8px 25px #0003; text-align: center; border: 1px solid #ddd; }
+.header { background: #172554; color: white; padding: 22px 10px; }
+.header h2 { font-size: 21px; }
+.header p { font-size: 12px; margin-top: 5px; }
+.photo { width: 110px; height: 110px; border-radius: 50%; border: 5px solid white; object-fit: cover; margin-top: 20px; background: #ddd; }
+.details { padding: 15px 20px; text-align: left; overflow-wrap: anywhere; }
+.details h2 { text-align: center; color: #172554; margin-bottom: 15px; }
+.details p { font-size: 13px; margin: 12px 0; color: #333; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+.footer { background: #172554; color: white; padding: 12px; font-size: 12px; margin-top: 10px; }
+@media(max-width: 600px) { body { padding: 15px; } }
+</style>
+</head>
+<body>
+
+<h1>🎓 Student ID Card Maker</h1>
+
+<div class="container">
+
+<!-- FORM -->
+<div class="form">
+    <h2>Enter Details</h2>
+    <input type="text" id="college" placeholder="College Name" value="MY COLLEGE">
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="text" id="id" placeholder="Student ID">
+    <input type="text" id="course" placeholder="Course / Branch">
+    <input type="text" id="year" placeholder="Academic Year">
+    <input type="text" id="phone" placeholder="Phone Number">
+    <input type="file" id="photo" accept="image/*">
+    <button onclick="generateCard()">Generate ID Card</button>
+    <button onclick="downloadCard()">Download ID Card</button>
+</div>
+
+<!-- ID CARD -->
+<div id="idCard">
+<div class="header">
+    <h2 id="cName">MY COLLEGE</h2>
+    <p>STUDENT IDENTITY CARD</p>
+</div>
+
+<img id="profilePhoto" class="photo" alt="Student photo"
+src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Crect width='110' height='110' fill='%23ddd'/%3E%3Ccircle cx='55' cy='42' r='20' fill='%23999'/%3E%3Cellipse cx='55' cy='100' rx='36' ry='30' fill='%23999'/%3E%3C/svg%3E">
+
+<div class="details">
+    <h2 id="displayName">Student Name</h2>
+    <p><b>ID Number:</b> <span id="displayId">123456</span></p>
+    <p><b>Course:</b> <span id="displayCourse">B.Tech</span></p>
+    <p><b>Academic Year:</b> <span id="displayYear">2026-27</span></p>
+    <p><b>Contact:</b> <span id="displayPhone">0000000000</span></p>
+</div>
+
+<div class="footer">VALID STUDENT ID CARD</div>
+</div>
+</div>
+
+<script>
+function generateCard() {
+    document.getElementById("cName").innerText = document.getElementById("college").value || "MY COLLEGE";
+    document.getElementById("displayName").innerText = document.getElementById("name").value || "Student Name";
+    document.getElementById("displayId").innerText = document.getElementById("id").value || "123456";
+    document.getElementById("displayCourse").innerText = document.getElementById("course").value || "B.Tech";
+    document.getElementById("displayYear").innerText = document.getElementById("year").value || "2026-27";
+    document.getElementById("displayPhone").innerText = document.getElementById("phone").value || "0000000000";
+
+    let file = document.getElementById("photo").files[0];
+    if (file) {
+        let reader = new FileReader();
+        reader.onload = function(e) {
+            // crop to a square so the downloaded photo is not stretched
+            let img = new Image();
+            img.onload = function() {
+                let size = Math.min(img.width, img.height);
+                let c = document.createElement("canvas");
+                c.width = c.height = 330;
+                c.getContext("2d").drawImage(img, (img.width - size) / 2, (img.height - size) / 2, size, size, 0, 0, 330, 330);
+                document.getElementById("profilePhoto").src = c.toDataURL("image/png");
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function downloadCard() {
+    if (typeof html2canvas === "undefined") {
+        alert("Download library did not load. Check your internet connection and refresh.");
+        return;
+    }
+    html2canvas(document.getElementById("idCard"), { scale: 3, useCORS: true }).then(canvas => {
+        let link = document.createElement("a");
+        link.download = "Student-ID-Card.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+    });
+}
+</script>
+</body>
+</html>

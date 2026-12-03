@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopZone | Online Shopping</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--nav:#131921;--nav2:#232f3e;--yellow:#ffd814;--orange:#febd69;--bg:#e3e6e6}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#111}
+a{color:inherit;text-decoration:none}
+.topbar{background:var(--nav);color:white;display:flex;align-items:center;gap:18px;padding:10px 2.5%;min-height:65px}
+.logo{font-size:25px;font-weight:800;white-space:nowrap;color:white}.logo span{color:var(--orange)}
+.location{font-size:12px;white-space:nowrap}.location b{display:block;font-size:14px}
+.search{display:flex;flex:1;height:40px;min-width:120px}.search select{width:65px;border:0;background:#eee;padding:0 5px;border-radius:5px 0 0 5px}.search input{flex:1;min-width:0;border:0;padding:10px;font-size:15px;outline:none}.search button{width:48px;border:0;background:var(--orange);font-size:21px;border-radius:0 5px 5px 0;cursor:pointer}
+.navitem{font-size:12px;white-space:nowrap}.navitem b{display:block;font-size:14px}.cart{font-size:15px;font-weight:bold;white-space:nowrap}.cart span{color:var(--orange);font-size:22px}
+.subnav{background:var(--nav2);color:white;display:flex;gap:22px;padding:11px 3%;font-size:14px;overflow:auto;white-space:nowrap}
+.subnav a:hover{text-decoration:underline}
+.hero{min-height:300px;padding:55px 7%;background:linear-gradient(110deg,#dcecf5,#f6d7b9);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{font-size:clamp(30px,5vw,52px);max-width:550px;margin-bottom:14px}.hero p{font-size:18px;margin-bottom:22px;color:#333}.hero button,.buy{border:0;background:var(--yellow);border-radius:22px;padding:11px 22px;cursor:pointer;font-weight:bold}.hero-art{font-size:clamp(80px,15vw,170px);filter:drop-shadow(0 12px 10px #7775)}
+main{max-width:1450px;margin:-22px auto 0;padding:0 18px 35px;position:relative}
+.toolbar{background:white;padding:15px 18px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toolbar h2{font-size:21px}.toolbar select{padding:8px;border:1px solid #bbb;border-radius:5px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:white;padding:17px;border-radius:3px;display:flex;flex-direction:column;min-width:0;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 4px 15px #0002}
+.product-img{height:190px;display:grid;place-items:center;background:#f7f7f7;font-size:100px;margin-bottom:13px;border-radius:3px}
+.card h3{font-size:16px;line-height:1.35;min-height:43px}.rating{color:#de8b00;margin:8px 0;font-size:14px}.price{font-size:22px;font-weight:bold;margin:5px 0}.price small{font-size:13px;font-weight:normal}.old{font-size:13px;color:#666;text-decoration:line-through;margin-left:5px}.delivery{font-size:12px;color:#555;margin:5px 0 12px}.card .buy{margin-top:auto;width:100%;padding:9px}
+.badge{background:#cc0c39;color:white;padding:4px 7px;font-size:11px;align-self:flex-start;margin-bottom:7px}
+footer{background:var(--nav2);color:white;text-align:center;padding:28px 15px;font-size:13px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 20px;border-radius:7px;display:none;z-index:5}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.location{display:none}}
+@media(max-width:650px){.topbar{gap:10px;padding:10px}.logo{font-size:20px}.navitem{display:none}.subnav{gap:15px}.hero{min-height:240px;padding:35px 7%}.hero-art{font-size:75px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:11px}.product-img{height:140px;font-size:75px}.toolbar h2{font-size:18px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.product-img{height:180px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#">shop<span>zone</span></a>
+  <div class="location">Deliver to<b>📍 India</b></div>
+  <form class="search" id="searchForm">
+    <select aria-label="Category"><option>All</option><option>Electronics</option><option>Fashion</option><option>Home</option></select>
+    <input id="searchInput" type="search" placeholder="Search ShopZone products..." aria-label="Search products">
+    <button aria-label="Search">⌕</button>
+  </form>
+  <div class="navitem">Hello, sign in<b>Account & Lists</b></div>
+  <div class="navitem">Returns<b>& Orders</b></div>
+  <div class="cart">🛒 Cart <span id="cartCount">0</span></div>
+</header>
+<nav class="subnav">
+  <a href="#products">☰ All</a><a href="#products">Today's Deals</a><a href="#products">Customer Service</a><a href="#products">Gift Cards</a><a href="#products">Electronics</a><a href="#products">Fashion</a><a href="#products">Home & Kitchen</a>
+</nav>
+<section class="hero">
+  <div><h1>Discover something you'll love.</h1><p>Great finds. Everyday prices. Delivered to your door.</p><a href="#products"><button>Shop now</button></a></div>
+  <div class="hero-art" aria-hidden="true">🛍️</div>
+</section>
+<main id="products">
+  <section class="toolbar"><h2 id="sectionTitle">Popular products</h2><select id="sortSelect" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></section>
+  <section class="grid" id="productGrid"></section>
+</main>
+<footer><p>ShopZone — Demo online shopping website</p><p style="margin-top:8px">Built for learning HTML, CSS and JavaScript. No real purchases or payments are processed.</p></footer>
+<div id="toast" role="status"></div>
+<script>
+const products = [
+ {id:1,name:"Wireless Bluetooth Headphones",category:"Electronics",price:1499,old:2499,rating:4.5,icon:"🎧"},
+ {id:2,name:"Smart Watch with Fitness Tracker",category:"Electronics",price:2199,old:3999,rating:4.2,icon:"⌚"},
+ {id:3,name:"Everyday Running Shoes",category:"Fashion",price:1799,old:2999,rating:4.3,icon:"👟"},
+ {id:4,name:"Classic Travel Backpack",category:"Fashion",price:999,old:1599,rating:4.1,icon:"🎒"},
+ {id:5,name:"Portable Bluetooth Speaker",category:"Electronics",price:1299,old:1999,rating:4.4,icon:"🔊"},
+ {id:6,name:"Stainless Steel Water Bottle",category:"Home",price:399,old:699,rating:4.0,icon:"🧴"},
+ {id:7,name:"Modern Desk Lamp",category:"Home",price:799,old:1299,rating:4.2,icon:"💡"},
+ {id:8,name:"Digital Camera",category:"Electronics",price:8999,old:11999,rating:4.6,icon:"📷"},
+ {id:9,name:"Sunglasses for Everyday Style",category:"Fashion",price:599,old:999,rating:4.0,icon:"🕶️"},
+ {id:10,name:"Coffee Maker",category:"Home",price:2499,old:3499,rating:4.3,icon:"☕"},
+ {id:11,name:"Wireless Gaming Controller",category:"Electronics",price:1899,old:2799,rating:4.5,icon:"🎮"},
+ {id:12,name:"Soft Cushion Pillow Set",category:"Home",price:699,old:1099,rating:4.1,icon:"🛏️"}
+];
+let cartCount = 0;
+const grid = document.getElementById("productGrid");
+const money = n => "₹" + n.toLocaleString("en-IN");
+function render(items){
+ grid.innerHTML = "";
+ if(!items.length){grid.innerHTML='<p style="background:white;padding:25px;grid-column:1/-1">No products found. Try another search.</p>';return;}
+ items.forEach(p=>{
+  const card=document.createElement("article");card.className="card";
+  card.innerHTML=`<span class="badge">DEAL</span><div class="product-img">${p.icon}</div><h3>${p.name}</h3><div class="rating">★★★★★ <span style="color:#555">${p.rating}</span></div><div class="price">${money(p.price)} <small class="old">${money(p.old)}</small></div><p class="delivery">FREE delivery on eligible orders</p><button class="buy" data-id="${p.id}">Add to Cart</button>`;
+  grid.appendChild(card);
+ });
+}
+function applyFilters(){
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ let list=products.filter(p=>(p.name+" "+p.category).toLowerCase().includes(q));
+ const sort=document.getElementById("sortSelect").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("sectionTitle").textContent=q?`Search results for "${q}"`:"Popular products";
+ render(list);
+}
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();applyFilters();});
+document.getElementById("sortSelect").addEventListener("change",applyFilters);
+grid.addEventListener("click",e=>{
+ const button=e.target.closest("button[data-id]");if(!button)return;
+ cartCount++;document.getElementById("cartCount").textContent=cartCount;
+ const product=products.find(p=>p.id===Number(button.dataset.id));
+ const toast=document.getElementById("toast");toast.textContent=product.name+" added to cart!";
+ toast.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>toast.style.display="none",1800);
+});
+render(products);
+</script>
+</body>
+</html>
